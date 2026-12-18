@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Y_Jry">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Y_Jry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#090a0c;--canvas:#303236;--card:#111;--edge:#4a4b50;--smoke:#95979e;--ash:#a9a9aa;--frost:#d1d1d1;--linen:#f6f6f6;
+  --iris:#5683da;--ember:#ff8964;--ink:#050506;
+  --inter:'Inter','Noto Sans TC',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:'Sora','Noto Sans TC',ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--void);color:#fff;font:400 14px/1.5 var(--inter);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--iris);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:10;padding-top:env(safe-area-inset-top);transition:background .2s,backdrop-filter .2s}
+nav.stuck{background:rgba(9,10,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav b{font:600 16px var(--inter);white-space:nowrap}
+.links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.ghost{display:inline-block;padding:8px 18px;border:1px solid var(--edge);border-radius:9999px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.ghost:hover{background:#fff;color:var(--void)}
+button.ghost{background:var(--iris);border-color:var(--iris);color:#fff;font:500 14px var(--inter);cursor:pointer}
+button.ghost[hidden]{display:none}
+@media(max-width:640px){nav b{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--void);padding:150px 0 72px;text-align:center}
+.beam{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:140px;background:linear-gradient(180deg,rgba(86,131,218,0) 0%,rgba(86,131,218,.6) 40%,var(--ember) 80%,#fff 100%);filter:blur(34px);opacity:.85}
+.beam::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(86,131,218,.9) 45%,var(--ember) 85%,#fff)}
+.sun{position:absolute;left:50%;bottom:-220px;width:900px;height:440px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 50%,rgba(255,137,100,.6),rgba(255,137,100,0) 65%)}
+.hero .wrap{position:relative}
+h1{font:500 clamp(44px,10.5vw,84px)/.95 var(--disp);letter-spacing:-.05em;color:#fff}
+.hero p.sub{font:400 18px/1.5 var(--inter);letter-spacing:-.02em;color:var(--frost);margin:24px auto 32px;max-width:26em}
+.white{display:inline-block;padding:12px 24px;background:#fff;color:var(--void);border-radius:9999px;font-weight:500;transition:box-shadow .2s}
+.white:hover{box-shadow:0 0 0 6px rgba(255,255,255,.4)}
+.frame{position:relative;width:min(560px,100%);margin:64px auto 0;text-align:left;background:#0e0e10;border:1px solid var(--edge);border-radius:12px;box-shadow:0 6px 25px rgba(0,0,0,.5);overflow:hidden}
+.frame h2{font:500 12px var(--inter);color:var(--smoke);padding:16px 20px 12px}
+.frame a{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid #1d1e22;transition:background .15s}
+.frame a:hover{background:#17181b}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--iris);flex:none}
+.frame span.n{flex:1;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{padding:4px 10px;border-radius:9999px;font:500 11px/1.38 var(--inter);letter-spacing:-.01em;white-space:nowrap}
+.chip.iris{background:rgba(86,131,218,.12);color:var(--iris)}
+.chip.ember{background:rgba(255,137,100,.12);color:var(--ember)}
+.chip.ash{background:rgba(169,169,170,.12);color:var(--ash)}
+
+/* toolbar */
+.toolbar{background:var(--void);padding:80px 0 48px}
+.toolbar .wrap{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.stat{width:140px;height:140px;border:1px solid var(--edge);border-radius:30px;display:grid;place-items:center;font:500 80px/1 var(--disp);letter-spacing:-.05em}
+.toolbar .txt{flex:1;min-width:220px}
+.toolbar h2{font:500 32px/1 var(--disp);letter-spacing:-.05em;margin-bottom:10px}
+.toolbar p{color:var(--smoke);font-size:16px}
+.search{background:transparent;border:1px solid var(--edge);border-radius:4px;color:#fff;font:400 14px var(--inter);padding:12px 16px;width:280px;max-width:100%}
+.search::placeholder{color:var(--smoke)}
+.search:focus{border-color:var(--iris);outline:none}
+@media(max-width:640px){.stat{width:104px;height:104px;font-size:56px}}
+
+/* bands */
+.band{padding:80px 0}
+.band.dark{background:var(--canvas);color:#fff}
+.band.light{background:#fff;color:var(--ink)}
+.band.light.alt{background:var(--linen)}
+.band header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.band h3{font:500 32px/1 var(--disp);letter-spacing:-.05em}
+.band header p{font-size:16px}
+.dark header p{color:var(--ash)}
+.light header p{color:#5a5b5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+.item{display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--edge);background:var(--card);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.light .item{background:#fff;border-color:var(--frost);color:var(--ink)}
+.item:hover{transform:translateY(-4px);border-color:var(--iris);box-shadow:0 12px 32px rgba(86,131,218,.28)}
+.cover{position:relative;height:132px;background:#0b0c0e;overflow:hidden}
+.cover .b{position:absolute;top:-30%;bottom:-30%;left:var(--x);width:64px;transform:translateX(-50%) rotate(var(--r));background:linear-gradient(180deg,rgba(86,131,218,0),var(--c1) 40%,var(--c2) 80%,#fff);filter:blur(16px);opacity:.85;transition:opacity .2s,width .2s}
+.cover .b::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--c1) 45%,var(--c2) 85%,#fff)}
+.cover .s{position:absolute;left:var(--x);bottom:-90px;width:280px;height:160px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,137,100,.5),rgba(255,137,100,0) 65%)}
+.item:hover .b{opacity:1;width:84px}
+.cover .g{position:absolute;left:20px;bottom:10px;font:500 52px/1 var(--disp);letter-spacing:-.05em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.cover .chip{position:absolute;left:16px;top:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(9,10,12,.55)}
+.cover .i{position:absolute;right:18px;top:14px;font:500 13px var(--disp);color:rgba(255,255,255,.7);letter-spacing:.04em}
+.cover .t{position:absolute;left:20px;right:20px;bottom:14px;font:500 28px/1.15 var(--disp);letter-spacing:-.03em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.body{display:flex;flex-direction:column;gap:6px;padding:20px 20px 16px;flex:1}
+.item b{font:600 18px/1.25 var(--inter);letter-spacing:-.01em}
+.item small{font-size:14px;color:var(--smoke);min-height:21px}
+.light .item small{color:#5a5b5f}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.foot em{font:400 12px var(--inter);font-style:normal;color:var(--smoke);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item{position:relative}
+.stretch{position:absolute;inset:0;z-index:1;border-radius:16px}
+.stretch:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+.acts{display:flex;align-items:center;gap:8px;flex:none}
+.copy{position:relative;z-index:2;padding:7px 14px;border:1px solid var(--edge);border-radius:9999px;background:transparent;color:inherit;font:500 13px var(--inter);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.light .copy{border-color:var(--frost)}
+.copy:hover{background:var(--iris);border-color:var(--iris);color:#fff}
+.copy.ok{background:var(--ember);border-color:var(--ember);color:#fff}
+.go{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.light .go{border-color:var(--frost)}
+.go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.item:hover .go{background:var(--iris);border-color:var(--iris);color:#fff}
+.none{display:none;background:var(--canvas);color:var(--ash);padding:80px 24px;text-align:center}
+footer{background:var(--void);color:var(--smoke);padding:48px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><b>Y_Jry</b><div class="links" id="navlinks"></div><button class="ghost" id="install" hidden>安裝 App</button></div></nav>
+
+<header class="hero">
+  <div class="beam"></div><div class="sun"></div>
+  <div class="wrap">
+    <h1>All Project</h1>
+    <a class="white" href="#all">瀏覽全部專案</a>
+    <aside class="frame"><h2>最近更新</h2><div id="latest"></div></aside>
+  </div>
+</header>
+
+<section class="toolbar" id="all"><div class="wrap">
+  <div class="stat" id="count">0</div>
+  <div class="txt"><h2>全部專案</h2><p id="meta"></p></div>
+  <input class="search" id="q" type="search" placeholder="搜尋專案名稱" aria-label="搜尋專案">
+</div></section>
+<div id="cats"></div>
+<p class="none" id="none">找不到符合的專案。</p>
+<footer><div class="wrap">用 GitHub Pages 發布</div></footer>
+
+<script>
+/* 新增專案：在 PROJECTS 最前面加一行即可（最新的放最前面，hero 會自動顯示前 4 個）
+   n=名稱  r=repo 名稱  c=分類 id  d=一句話說明 */
+const BASE="https://rjry.in/";
+const CATS=[
+  {id:"tool",n:"實用工具",d:"每天會用到的小工具",t:"iris"},
+  {id:"school",n:"學校與課表",d:"課表與校園相關",t:"ember"},
+  {id:"study",n:"學習與練習",d:"考試、背誦與教學",t:"ash"},
+  {id:"game",n:"遊戲",d:"可以和朋友一起玩",t:"ember"}
+];
+const PROJECTS=[
+  {n:"TRACK 短網址",r:"track-link",c:"tool",d:"短網址點擊統計，記錄時間、次數、IP"},
+  {n:"線上狼人殺",r:"werewolf-online",c:"game",d:"多人連線版，使用 Firebase"},
+  {n:"狼人殺配置系統",r:"werewolf-role-assigner",c:"game",d:"自動分配角色"},
+  {n:"英文文章重點本",r:"English-highlight",c:"study"},
+  {n:"英文單字卡",r:"vocab-cards",c:"study"},
+  {n:"K線訓練",r:"kline-trainer",c:"study",d:"歷史K線模擬交易"},
+  {n:"成績計算機",r:"grade-calculator",c:"tool"},
+  {n:"108班課表",r:"class-schedule",c:"school",d:"目前課程與下課倒數"},
+  {n:"106班課表",r:"class-schedule-106",c:"school",d:"陽明高中 106班"},
+  {n:"桃園高中 1年5班課表",r:"class-schedule-105",c:"school",d:"桃園高中 1年5班"},
+  {n:"幾A幾B猜數字機器人",r:"guess-bot",c:"game",d:"和機器人比誰先猜中"},
+  {n:"卡片夾",r:"card-wallet",c:"tool",d:"載具與會員卡條碼收納"},
+  {n:"作業追蹤",r:"homework-tracker-pwa",c:"school",d:"記錄與追蹤作業"}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const url=p=>BASE+p.r+"/";
+const PAL=[["#5683da","#ff8964"],["#ff8964","#5683da"],["#5683da","#a9b8ff"],["#ff8964","#ffd2a8"]];
+const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const glyph=n=>{const m=n.match(/^[0-9]+/);return m?m[0]:[...n][0]};
+const item=(p,i,c)=>{const sched=/課表/.test(p.n),h=hash(p.r),x=18+h%64,r=((h>>>3)%21)-10,[c1,c2]=PAL[(h>>>5)%PAL.length];
+return `<div class="item"><div class="cover" style="--x:${x}%;--r:${r}deg;--c1:${c1};--c2:${c2}"><i class="s"></i><i class="b"></i><span class="chip ${c.t}">${c.n}</span><span class="i">${String(i+1).padStart(2,"0")}</span>${sched?`<span class="g">${esc(glyph(p.n))}</span></div><div class="body"><b>${esc(p.n)}</b><small>${esc(p.d||"")}</small>`:`<span class="t">${esc(p.n)}</span></div><div class="body">${p.d?`<small>${esc(p.d)}</small>`:""}`}<div class="foot"><em>${BASE.replace("https://","")}${p.r}</em><span class="acts"><button class="copy" type="button" data-url="${url(p)}">Copy</button><span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></div></div><a class="stretch" href="${url(p)}" target="_blank" rel="noopener" aria-label="開啟 ${esc(p.n)}"></a></div>`};
+
+function render(q=""){
+  q=q.trim().toLowerCase();let shown=0,band=0;
+  document.getElementById("cats").innerHTML=CATS.map(c=>{
+    const list=PROJECTS.filter(p=>p.c===c.id&&(!q||(p.n+(p.d||"")+p.r).toLowerCase().includes(q)));
+    if(!list.length)return "";
+    shown+=list.length;
+    const cls=band%2===0?"light":"dark";band++;
+    return `<section class="band ${cls}${cls==="light"&&band>2?" alt":""}" id="${c.id}"><div class="wrap"><header><h3>${c.n}</h3><p>${c.d}</p></header><div class="grid">${list.map((p,i)=>item(p,i,c)).join("")}</div></div></section>`;
+  }).join("");
+  document.getElementById("none").style.display=shown?"none":"block";
+}
+document.getElementById("count").textContent=PROJECTS.length;
+document.getElementById("meta").textContent=`${PROJECTS.length} 個網站，${CATS.length} 個分類`;
+document.getElementById("navlinks").innerHTML=CATS.map(c=>`<a class="ghost" href="#${c.id}">${c.n}</a>`).join("");
+document.getElementById("latest").innerHTML=PROJECTS.slice(0,4).map(p=>{const c=CATS.find(c=>c.id===p.c);return `<a href="${url(p)}" target="_blank" rel="noopener"><i class="dot"></i><span class="n">${esc(p.n)}</span><span class="chip ${c.t}">${c.n}</span></a>`}).join("");
+document.getElementById("q").addEventListener("input",e=>render(e.target.value));
+const nav=document.getElementById("nav");
+const onScroll=()=>nav.classList.toggle("stuck",scrollY>24);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+render();
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}}
+document.getElementById("cats").addEventListener("click",async e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  await copyText(b.dataset.url);b.textContent="Copied";b.classList.add("ok");
+  setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500);
+});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+let dp;const ib=document.getElementById("install");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ib.hidden=false});
+ib.addEventListener("click",async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true});
+addEventListener("appinstalled",()=>{ib.hidden=true});
+</script>
+</body>
+</html>
